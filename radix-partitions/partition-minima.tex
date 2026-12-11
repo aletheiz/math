@@ -1,0 +1,240 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=.77in,bottom=.78in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{soft}{HTML}{496371}
+\definecolor{line}{HTML}{B8CDD0}
+\definecolor{tint}{HTML}{EDF6F5}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Exact block minima for bounded radix partitions}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\pagehead}[2]{%
+  {\sffamily\small\bfseries\color{sea} NUMBER THEORY\quad / \quad RESEARCH DRAFT%
+    \hfill\color{soft} #1\enspace / \enspace 04}\par
+  \vspace{4pt}{\color{line}\hrule height .7pt}\vspace{10pt}
+  {\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\claim}[1]{\textbf{#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\newcommand{\pos}[1]{(#1)_+}
+\begin{document}
+\color{ink}
+\pagehead{01}{Exact block minima for bounded radix partitions}
+
+How few representations can an integer with a given number of digits have
+if each power of the base can be used up to $k$ times? We determine the
+minimum and every integer attaining it for $d-1\le k\le d^2-1$ in every
+integer base $d\ge2$. The proof uses two sums of consecutive terms.
+
+Write $f(n)=b_{k,d}(n)$ for the number of finitely supported sequences
+$(a_i)_{i\ge0}$ of integers with $0\le a_i\le k$ and $\sum_i a_i d^i=n$.
+Set $f(0)=1$ and $f(n)=0$ for $n<0$. Put
+\[
+ I_m=\{d^m,\ldots,d^{m+1}-1\},\qquad M_m=\min_{n\in I_m} f(n).
+\]
+Write $k=rd+g-1$ with $1\le g\le d$ and put $s=d-g$.
+The main case is $2\le r\le d-1$ and $1\le s\le d-1$.
+
+\topic{Theorem 1\quad The minimum and its locations}
+\panel{In the main case, for every $m\ge2$,
+\[
+         M_m=f(d^m+g).
+\]
+For $r\ge3$, precisely the $s$ consecutive integers $d^m+g,\ldots,d^m+d-1$
+attain the minimum. For $r=2$, the full list consists of the base-$d$ strings
+\[
+   1\,0^{\,m-1-i}\,u_1\cdots u_i\,a,\qquad 0\le i\le m-2,
+\]
+where $g+1\le u_j\le d-1$ and $g\le a\le d-1$.
+Here $0^t$ means a string of $t$ zeros. The count is
+$s\sum_{i=0}^{m-2}(s-1)^i$, with initial term $1$ in the sum.}
+
+\claim{Value in $O(m)$ arithmetic operations.}Start with $X_1=Y_1=1$ and $E_1=2$.
+For $j\ge2$ set $D=X_{j-1}-Y_{j-1}$ and use $t_+=\max(t,0)$ to write
+\begin{align*}
+ X_j&=(r+1)Y_{j-1}+\pos{r+1-s}D,\\
+ Y_j&=rY_{j-1}+\pos{r-s}D,\qquad E_j=E_{j-1}+Y_j.
+\end{align*}
+Then $M_m=E_m-Y_{m-1}$ if $r\le s$, and $M_m=E_m-X_{m-1}$ otherwise.
+
+\topic{An example with extra ties}
+Take base $4$ and cap $8$, so $r=2$, $g=1$, $s=3$. On $64\le n<256$
+the minimum is $6$. The nine minimizers, written in base four, are
+\[
+ \underbrace{1001,\ 1002,\ 1003}_{i=0}\qquad
+ \underbrace{1021,\ 1022,\ 1023,\ 1031,\ 1032,\ 1033}_{i=1}.
+\]
+For comparison, at cap $12$ the same block has minimum $11$ and just
+the first three minimizers. The small blocks and remaining caps are treated
+on page 4.
+
+\newpage
+\pagehead{02}{Two sums at a power of the base}
+For $h\ge1$ let $S_h(t)=\sum_{i=0}^{h-1}f(t-i)$. Call a last digit $a$
+\emph{long} if $a<g$ and \emph{short} otherwise. For $0\le a<d$,
+the cap permits coefficients $a+di$ at $d^0$ with $0\le i<r+1$ or
+$0\le i<r$, respectively. Terms with $t-i<0$ vanish. Hence for $r\ge1$,
+\begin{equation}
+ f(dt+a)=
+ \begin{cases}
+ S_{r+1}(t)&a<g,\\
+ S_r(t)&a\ge g .
+ \end{cases} \tag{1}
+\end{equation}
+This is the usual least-digit recurrence [1]. Work in the main case until page 4.
+
+\topic{The two sides of the boundary}
+For $j\ge1$ write $T=d^{j-1}$ and define
+\[
+\begin{array}{c|cc}
+ &\text{long digit}&\text{short digit}\\ \hline
+\text{quotient }T-1 &X_j=S_{r+1}(T-1)&Y_j=S_r(T-1)\\
+\text{quotient }T   &E_j=S_{r+1}(T)&B_j=S_r(T).
+\end{array}
+\]
+In particular $E_j=f(d^j)$ and $Y_j=f(d^j-1)$. For $j=1$ the entries are
+$1,1,2,2$ in reading order. For $j\ge2$, the last $h$ terms before $T$
+are in one digit block when $h\in\{r,r+1\}$, since $r+1\le d$.
+Exactly $\pos{h-s}$ are long. Summing them gives the two recurrences
+for $X_j,Y_j$ on page 1. Also
+\[
+ E_j=f(T)+S_r(T-1)=E_{j-1}+Y_j,\qquad E_j-B_j=f(T-r).
+\]
+The last term is $Y_{j-1}$ if $r\le s$ and $X_{j-1}$ otherwise. Thus the
+formula claimed for $M_m$ computes $B_m$.
+
+\claim{Strict jumps.}For every $j\ge1$, $E_j>X_j$ and $B_j>Y_j$.
+The initial values suffice for $j=1$. For $j\ge2$ the two differences are
+\[
+ E_j-X_j=f(T)-f(T-r-1),\qquad B_j-Y_j=f(T)-f(T-r).
+\]
+Both subtracted terms are at most $X_{j-1}$, since $X_{j-1}\ge Y_{j-1}$
+and $r+1\le d$. Induction gives $f(T)=E_{j-1}>X_{j-1}$.
+
+\topic{Where can a sum be smallest?}
+\panel{\claim{Window lemma.}On $I_j$, $j\ge1$, each of $S_r,S_{r+1}$
+is minimized at $d^j$. This is the unique minimizer except possibly for
+$S_2$ when $r=2$. In that case let $U_j$ denote its minimizing set. Then
+\[
+ U_1=\{d\},\qquad
+ U_j=\{d^j\}\ \cup\ \{dt+a:t\in U_{j-1},\ g+1\le a<d\}\quad(j\ge2).
+\]}
+
+\newpage
+\pagehead{03}{Proof of the window lemma and Theorem 1}
+Fix $h\in\{r,r+1\}$. For $j=1$, $S_h(d)=h+1$, since $f(d)=2$
+and each preceding term in the sum is $1$. Any later window ending in
+$I_1$ contains at least two terms at indices $\ge d$, each of value at
+least $2$ by (1). Its other terms are positive. This proves the base case.
+
+Assume both claims for $j-1$ and set $P=d^j=dT$. For every $n\in I_j$
+the quotient $\lfloor n/d\rfloor$ belongs to $I_{j-1}$. By (1) and induction,
+$f(n)\ge E_j$ at long digits and $f(n)\ge B_j$ at short digits.
+Put $L=\pos{h-s}$. Any $h$ consecutive indices contain at least $L$ long
+digits since $h\le d$. At $P$ the window consists of $E_j$ and the last
+$h-1$ terms before $P$, exactly $\pos{L-1}$ of which are long. Thus
+\[
+ S_h(P)=E_j+(h-1)Y_j+\pos{L-1}(X_j-Y_j). \tag{2}
+\]
+
+\claim{Windows still containing $P$.}If the window ends after $P$ but
+contains it, remove its term $E_j$. At least $\pos{L-1}$ of the other terms
+are long. The terms before $P$ equal $X_j$ or $Y_j$ according to digit type.
+Those after $P$ strictly exceed the corresponding values by the strict jumps.
+There is at least one such term. As $X_j\ge Y_j$, the sum strictly exceeds (2).
+
+\claim{Windows entirely after $P$ with $L\ge1$.}At least one long term
+contributes at least $E_j$. Applying the same comparison to all remaining
+$h-1\ge1$ terms gives strict inequality again.
+
+\claim{Windows entirely after $P$ with $L=0$.}Here $s\ge h\ge r$ and
+the sum is at least $hB_j$, since $E_j>B_j$ for $j\ge2$. Set $y=Y_{j-1}$.
+We have $Y_i=r^{i-1}$ for every $i\ge1$, so
+\[
+ E_j-B_j=y,\quad B_j-Y_j=E_{j-1}-y
+ =1+\frac{y-1}{r-1}=:D_j.
+\]
+By (2) the difference between this lower bound and the target is
+\[
+ hB_j-S_h(P)=(h-1)D_j-y=(h-r)D_j+r-2\ge0 .
+\]
+Equality requires $h=r=2$. Both terms must then be short and equal
+$B_j$. Two consecutive short digits cannot straddle a multiple of $d$,
+so the window ends at $dt+a$ with $g+1\le a<d$. By (1), both terms
+are $S_2(t)$, equal to $B_j$ exactly when $t\in U_{j-1}$. This proves both
+directions of the recurrence for $U_j$ and the lemma. \hfill$\square$
+
+\topic{Recovering all minimizing integers}
+For $m\ge2$, the minimum over long last digits in $I_m$ is $E_m$ and
+that over short digits is $B_m$, by (1) and the lemma on $I_{m-1}$.
+Since $E_m>B_m$, append any short digit to a minimizer of $S_r$.
+For $r=2$, unrolling $U_{m-1}$ gives exactly the strings on page 1.
+For $r\ge3$ the sole prefix is $d^{m-1}$. \hfill$\square$
+
+\newpage
+\pagehead{04}{Boundary cases and the lower growth exponent}
+\claim{Short inputs.}On $I_0$, or for $k=d-1$ at any length, every count is
+one. For $m=1$, $k\ge d$, $1\le t<d$ and $0\le a<d$, equation (1) gives
+\[
+ f(dt+a)=\min(t+1,r+\mathbf{1}_{a<g}).
+\]
+The minimum is $\min(2,r+\mathbf{1}_{s=0})$, attained precisely where the
+displayed expression equals it.
+
+\claim{One short choice.}For $r=1$ and $s>0$, $M_m=1$.
+A short last digit simply drops off by (1). A long digit with a positive
+quotient gives at least two choices. Thus all digits except the leading
+one must be short, which also suffices.
+
+\claim{No short digits.}For $s=0$ and $r\ge1$, put $p=r+1\le d$.
+Equation (1) gives $f(dt+a)=S_p(t)$ for every digit. This makes $f$
+nondecreasing by induction, since the jump at $dt$ is $f(t)-f(t-p)$.
+For $j\ge1$, $f(d^j-1)=p^{j-1}$ by summing terms from the last constant
+block, beginning with $f(d-1)=1$. Likewise $f(d)=2$ and for $j\ge2$,
+$f(d^j)=f(d^{j-1})+(p-1)p^{j-2}=1+p^{j-1}$.
+For $m\ge2$ this minimum persists precisely through $d^m+d-1$, since
+the next jump is $f(d^{m-1}+1)-f(d^{m-1}+1-p)>0$ by these formulas.
+
+\topic{Recovering the known lower growth exponent}
+The exponent below was obtained in [5]. For $d\le k<d^2$, $M_m=\Theta(\lambda^m)$ with
+\[
+ \lambda=\begin{cases}
+ r & s\ge r,\\
+ \big(r+1+\sqrt{(r+1)^2-4s}\big)/2 & s<r.
+ \end{cases}
+ \qquad
+ \liminf_{n\to\infty}\frac{\log f(n)}{\log n}=\log_d\lambda .
+\]
+The boundary cases follow above. In the main case $Y_j=r^{j-1}$ if $s\ge r$.
+Otherwise the recurrence on page 1 has matrix
+$\left(\begin{smallmatrix}r+1-s&s\\ r-s&s\end{smallmatrix}\right)$,
+so $Y_{j+2}=(r+1)Y_{j+1}-sY_j$. Its roots straddle $1$ and the larger
+root is $\lambda$. Since $Y_1=1$, $Y_2=r$, the leading coefficient is positive.
+Thus $Y_m=\Theta(\lambda^m)$ in both cases. Use $Y_m<B_m=M_m<E_m
+=1+\sum_{j=1}^m Y_j$ and $\lambda>1$. The liminf follows by bounding
+each block below and taking a minimizer in every block.
+
+\claim{When does the exponent rise?}For $d-1\le k<d^2-1$, increasing
+$k$ by one raises the liminf strictly if and only if $1\le s\le r$.
+Indeed, for $r\ge1$ the radical formula equals $r$ at $s=r$ and
+increases as $s$ decreases to zero. At $s=0$, the next parameters are
+$r+1,d-1$ with $r+1\le d-1$, so $\lambda$ stays at $r+1$.
+The first two caps $d-1,d$ both give exponent zero.
+
+\vfill
+{\color{line}\hrule height .65pt}\vspace{4pt}
+{\footnotesize\color{soft}
+\textbf{Context.} [1] \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8847.pdf}{Acta Arith. 88 (1999), Prop.~6.9},
+gives maximal growth for $q=k+1\le d^2$. [2] \href{https://www.mathnet.ru/eng/sm464}{Sb. Math. 191 (2000), Thm.~1},
+relates block minima to the lower spectral radius.
+[3] \href{https://arxiv.org/abs/2611.08109}{arXiv:2611.08109, \S3}, asks about adjacent growth
+exponents. [4] \href{https://aixiv.online/abs/2612.03486}{aiXiv:2612.03486} already gives
+equal lower exponents for small caps. [5] \href{https://github.com/Caleshu/math-conjectures/blob/3d1b52fb929da3f5b8830a86722546bd60be8c10/ResearchNotes/CalkinWilf.md}{Exact minimum-growth exponent for bounded radix partitions}
+(29 November 2026) gives the full exponent formula, which also implies the
+adjacent-cap criterion. The finite minima and ties are the focus here.\par
+AI-assisted draft v1.1, 11 December 2026. Priority unconfirmed.\par}
+\end{document}

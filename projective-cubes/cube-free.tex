@@ -1,0 +1,196 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,top=.77in,bottom=.78in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{soft}{HTML}{496371}
+\definecolor{line}{HTML}{B8CDD0}
+\definecolor{tint}{HTML}{EDF6F5}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={A sharp density bound for projective cubes}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\pagehead}[2]{%
+  {\sffamily\small\bfseries\color{sea} ADDITIVE COMBINATORICS\quad / \quad RESEARCH DRAFT%
+    \hfill\color{soft} #1\enspace / \enspace 03}\par
+  \vspace{4pt}{\color{line}\hrule height .7pt}\vspace{10pt}
+  {\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\claim}[1]{\textbf{#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\begin{document}
+\color{ink}
+\newcommand{\Z}{\mathbb{Z}}
+
+\pagehead{01}{A sharp density bound for projective cubes}
+
+Let $G=\Z/m\Z$, with $m$ a positive integer. A set $A\subseteq G$ is
+\emph{cube-free} if there are no $x,y,z\in G$ with
+\[
+ Q(x,y,z)=\{x,y,z,x+y,x+z,y+z,x+y+z\}\subseteq A.
+\]
+The generators may repeat, and the sums need not be distinct.
+
+\panel{\claim{Theorem.}If $3\nmid m$, every cube-free subset of $G$ satisfies
+\[
+ 8|A|\le 5m.
+\]
+If also $8\mid m$, the maximum is exactly $5m/8$.
+For example, the maximum modulo $1000$ is $625$.}
+
+Conjecture 5.1 of [1] concerns powers of two. An earlier public claim [2]
+covers that family. Theorem 1 of [3] gives a uniform gap below
+$2/3$ for $3\nmid m$, with $1/2257$ as an explicit choice. We prove the
+$5/8$ bound throughout this range. The restriction on $m$ is necessary.
+The two nonzero residues modulo $3$ form a cube-free set of density $2/3$.
+
+The main step is to find $p,2p,6p\in A$ in any remaining counterexample.
+The overlap of $A$ with its translate by $6p$ would then have to be both
+large and sum-free. We show that its arithmetic structure rules this out.
+
+\topic{Attainment}
+For $8\mid m$, use the construction from [1]. Take all elements congruent to
+$1,3,4,5,7$ modulo $8$. In a purported cube, two even generators would
+both be $4$ modulo $8$, with a forbidden sum. Two odd generators must have
+sum $4$ modulo $8$. Hence a third even generator makes the total $0$.
+Three odd generators with every pair summing to $4$ would be equal modulo
+$8$ and twice an odd number would be $4$ modulo $8$, also impossible.
+
+\topic{The case of many odd residues}
+Assume $3\nmid m$. We adapt [3, Proposition 2] to handle even $m$ when
+more than two thirds of the odd residues occur in $A$. Put
+$B=G\setminus A$, $b=|B|$ and $M_j=|\{x:jx\in B\}|$. Suppose $m=2n$,
+and let $o$ count odd residues in $B$. Then $M_2=2b-2o$. For each odd $x$,
+one of $x,2x,3x$ is missing by $Q(x,x,x)$. Tripling permutes odd residues
+and the even inputs contribute $M_4/2$ to $M_2$. Thus
+\[
+ n\le 2o+M_2-M_4/2,\qquad M_4\le4b-m.
+\]
+If $3o<n$, no even $a$ has $a,2a\in A$. At most $3o$ odd $z$ fail to have
+$z,z+a,z+2a$ all present, so such a pair would give $Q(z,a,a)$. Hence
+$m\le M_2+M_4\le6b-2o-m$. If $4o\ge n$ this gives $b\ge3m/8$.
+
+If $4o<n$, no even $a,d$ have $a,d,a+d$ all present, using the four
+translates $z,z+a,z+d,z+a+d$. Thus $\{x:4x\in A\}$ is sum-free, meaning it contains no $x,y,x+y$.
+Its translate by any member is disjoint from it, so $M_4\ge m/2$ and
+again $b\ge3m/8$. We are left with odd $m$ or $3o\ge n$.
+
+\newpage
+\pagehead{02}{Seven positions force a large sum-free set}
+
+Suppose $|A|>5m/8$. Then $b<3m/8$. If $m$ is odd we have $M_2=b$.
+Otherwise $3o\ge n$ gives $M_2\le2b-m/3$. In either case,
+\[
+ m-b-M_2>5m/24.
+\]
+Write $P=\{x:x,2x\in A\}$ and $R=\{x:x,2x\in B\}$. Counting the four
+possible membership patterns gives $|P|-|R|=m-b-M_2$. In particular
+$|P|>5m/24$. For $p\in P$, we have $3p\in B$. If $6p\in B$ for every
+$p\in P$, tripling injects $P$ into $R$, which is impossible.
+
+\topic{The overlap at a distance of six steps}
+Choose $p$ with $p,2p,6p\in A$. Along the seven positions
+$y,y+p,\ldots,y+6p$, no three consecutive terms can belong to $A$,
+by $Q(y+ip,p,p)$. The first six and last six each have at most four hits.
+Thus five hits require both endpoints, and six hits are impossible.
+Each position is a translate of $y$ and contributes $|A|$ hits as $y$
+runs through $G$. The two endpoints are present together precisely when
+$y$ belongs to the set $S$ below. Thus
+\[
+ 7|A|\le 4m+|S|,\qquad S=\{y:y,y+6p\in A\}.
+\]
+So $|S|>3m/8$. This set is sum-free, since $x,y,x+y\in S$ would give
+$Q(x,y,6p)\subseteq A$. Also $S$ contains a double. For odd $m$ every
+element is a double, while for even $m$ at most $n-o\le m/3$ elements
+of $A$ are odd.
+
+\panel{\claim{Lemma.}Suppose $S$ is sum-free, $|S|>3m/8$ and $S$ contains
+a double. Then some $C\supseteq S$ with $|C|\le2m/5$ satisfies at least one of the following conditions for each $x$.
+\[
+ C+x=C,\qquad 3x\in C,\qquad \{4x,6x\}\subseteq C.
+\]
+The proof is on the next page.}
+
+\topic{Too few missing elements}
+Let $U=C\setminus A$. Since $S\subseteq C\cap A$, we have
+$|U|\le |C|-|S|<m/40$. Take $x\in P$. If $C+x=C$, then for every $y\in S$
+at least one of $y+x,y+2x$ belongs to $U$, by $Q(y,x,x)$. This would give
+$|S|\le 2|U|$. If $3x\in C$ then $3x\in U$. Finally, if $4x,6x\in C$ then
+one of them is missing by $Q(2x,2x,2x)$.
+
+Thus for each $x\in P$ at least one of $3x,4x,6x$ belongs to $U$.
+Multiplication by $j$ has at most $\gcd(j,m)$ preimages per point, since
+two preimages differ by a multiple of $m/\gcd(j,m)$. Since $3\nmid m$,
+\[
+ \frac{5m}{24}<|P|\le(1+4+2)|U|<\frac{7m}{40},
+\]
+a contradiction. This proves the theorem subject to the lemma.
+
+\newpage
+\pagehead{03}{Two cosets of a subgroup of index five}
+
+\claim{Proof of the lemma.}Let $C=G\setminus(S-S)$, the shifts $a$ for which
+$S$ and $S+a$ are disjoint. Then $C=-C$ and $S\subseteq C$ by
+sum-freeness. The translates $S,S+a,S+a+b$ cannot be pairwise disjoint, so
+$a,b,a+b$ cannot all lie in $C$. Thus $C$ is sum-free too.
+
+Let $H=\{t:C+t=C\}$ be the subgroup of periods of $C$. Write $\bar a$ for
+the class of $a$ modulo $H$. Membership in $C$ depends only on this class.
+
+\topic{Swapping two steps}
+Suppose $a,b,c,d,e\in C$ and $a+b+c+d+e\in H$. The five vertices
+\[
+ y,\quad y+a,\quad y+a+b,\quad y+a+b+c,\quad y+a+b+c+d
+\]
+have at most two hits in $S$, counting positions. Indeed consecutive
+differences belong to $C$, including the last-to-first difference
+$e-(a+b+c+d+e)$. Swapping $a,b$ changes just the second vertex.
+
+We claim $\bar a=\bar b$. Otherwise, after interchanging them if needed,
+there is $z$ with $z+a\in C$ and $z+b\notin C$. Write $z+b=v-u$ with
+$u,v\in S$. Denote the hit counts of the two walks by $N_a(y),N_b(y)$.
+Consider the three additional positions
+\[
+ y+a,\qquad y+a-u,\qquad y+a-u+v .
+\]
+The middle one cannot occur in $S$ with either neighbor since $u,v\in C$.
+If both outer ones occur, $y+b$ is absent since the last outer position
+differs from it by $z+a\in C$. Hence $N_b(y)=N_a(y)-1\le1$ in that case.
+In all cases $N_b(y)$ plus the three additional hits is at most three.
+Summing over $y$ gives $8|S|\le3m$, a contradiction. The argument works
+in any order, so all five steps have the same class.
+
+\topic{Finding the two classes}
+Choose $t=2r\in S$. Then $r\notin C$ since $C$ is sum-free.
+Write $r=v-u$ with $u,v\in S$. The five steps $t,u,u,-v,-v$ sum to zero.
+Thus $5\bar t=0$. Also $\bar t\ne0$ since $0\notin C$.
+
+For any $s\in C$, if $s+2t=v-u$ with $u,v\in S$, use the steps
+$s,t,t,u,-v$ to get $\bar s=\bar t$. Otherwise $s+2t\in C$. Use
+$-s,t,s+2t,t,t$ to get $\bar s=-\bar t$. Every element outside $C$
+is a difference of members of $S$, so has class $0$ or $\pm2\bar t$.
+Thus $G/H$ has order five and $C$ occupies exactly the classes $\pm\bar t$.
+Class $0$ gives a period, $\pm2\bar t$ gives $3x\in C$, and $\pm\bar t$
+gives $4x,6x\in C$. This proves the lemma. \hfill$\square$
+
+\topic{An alternative using the addition theorem}
+There is also a short route to the lemma via [4]. Let $q=[G:H]$ and let
+$s$ count the cosets meeting $S$. Since $S-S$ avoids $S+H$, the
+bound of [4] on $|S-S|$ gives $2s-1\le q-s$. With $s>3q/8$ this leaves only
+$(q,s)=(2,1)$ or $(5,2)$. The first forbids doubles in $S$. In the second,
+the two classes are sum-free modulo five and hence opposite. The proof
+above proves the lemma directly in the formal verification.
+\vfill
+{\color{line}\hrule height .65pt}\vspace{3pt}
+{\footnotesize\color{soft}
+[1] \href{https://arxiv.org/pdf/1810.01225}{\emph{The largest projective cube-free subsets of $\mathbb Z_{2^n}$}},
+Table~1 and Conj.~5.1.\par
+[2] Prove2Me, mission for [1, Conj.~5.1], marked proved for $n\ge4$. See the
+\href{https://prove2.me/theorems/1ebf3f86-4860-4bdd-b603-59334a63f028}{auxiliary proof}. Full proof not replayed here.\par
+[3] \href{https://arxiv.org/pdf/2611.23559v1}{\emph{3-Cube-Free Sets in Cyclic Groups}},
+arXiv:2611.23559v1, Theorem~1 and Proposition~2.\par
+[4] \href{https://arxiv.org/pdf/1303.3539}{arXiv:1303.3539, Theorem~1}, addition theorem for abelian groups.\par
+AI-assisted draft v1.0, 11 December 2026. Checked in Lean 4.15.0. Priority unconfirmed.\par}
+\end{document}
